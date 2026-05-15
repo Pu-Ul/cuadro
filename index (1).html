@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicación en Entrevista Psicológica · Cuadro Sinóptico Interactivo</title>
+    <meta name="description" content="Cuadro sinóptico interactivo sobre comunicación en la entrevista psicológica según Bados y García (2014). Elementos básicos, comportamiento no verbal, paralingüístico y competencias verbales.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-0: #fbf7f2;
+            --bg-1: #f3ecff;
+            --ink: #1a1430;
+            --ink-soft: #5a5470;
+            --muted: #8a849c;
+            --line: #e8e1f5;
+
+            --c-blue-500: #5b8def;
+            --c-blue-100: #e6efff;
+            --c-blue-700: #1d3f8a;
+            --c-blue-grad: linear-gradient(135deg, #6ea8ff 0%, #5b8def 50%, #6f5bef 100%);
+
+            --c-teal-500: #14b8a6;
+            --c-teal-100: #d8f5f0;
+            --c-teal-700: #0d6b62;
+            --c-teal-grad: linear-gradient(135deg, #6ee7d6 0%, #14b8a6 60%, #0e857a 100%);
+
+            --c-rose-500: #f43f7e;
+            --c-rose-100: #ffe4ee;
+            --c-rose-700: #9d1e4f;
+            --c-rose-grad: linear-gradient(135deg, #ffa1c2 0%, #f43f7e 60%, #d61f6a 100%);
+
+            --c-amber-500: #f59e0b;
+            --c-amber-100: #fff1d6;
+            --c-amber-700: #8a4a06;
+            --c-amber-grad: linear-gradient(135deg, #ffd27a 0%, #f59e0b 60%, #e07a05 100%);
+
+            --root-grad: linear-gradient(135deg, #2d1b69 0%, #4a2a8a 45%, #7c3aed 100%);
+            --shadow-sm: 0 2px 8px rgba(45, 27, 105, 0.08);
+            --shadow-md: 0 10px 30px -8px rgba(45, 27, 105, 0.18);
+            --shadow-lg: 0 25px 60px -15px rgba(45, 27, 105, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--bg-0);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── DECORACIÓN DE FONDO: BLOBS ── */
+        .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.55;
+            animation: float 18s ease-in-out infinite;
+        }
+        .blob.b1 { width: 480px; height: 480px; background: #ffd27a; top: -120px; left: -100px; }
+        .blob.b2 { width: 520px; height: 520px; background: #a78bfa; top: 30%; right: -150px; animation-delay: -4s; }
+        .blob.b3 { width: 420px; height: 420px; background: #6ee7d6; bottom: -120px; left: 25%; animation-delay: -9s; }
+        .blob.b4 { width: 360px; height: 360px; background: #ffa1c2; top: 10%; left: 38%; animation-delay: -13s; opacity: 0.4; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -30px) scale(1.05); }
+            66% { transform: translate(-30px, 40px) scale(0.95); }
+        }
+
+        /* Grain sutil */
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: -1;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.18 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+            opacity: 0.5; pointer-events: none;
+        }
+
+        /* ── HEADER ── */
+        header {
+            height: 78px;
+            background: rgba(255, 253, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(232, 225, 245, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex; align-items: center; gap: 0.9rem;
+        }
+        .brand-mark {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: var(--root-grad);
+            display: grid; place-items: center;
+            color: #fff; font-family: 'Fraunces', serif;
+            font-style: italic; font-weight: 700; font-size: 1.4rem;
+            box-shadow: 0 6px 18px -4px rgba(124, 58, 237, 0.5);
+        }
+        .brand h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+        .brand .sub {
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        .ref-badge {
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
+            color: var(--ink);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-sm);
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .ref-badge::before {
+            content: '';
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--c-amber-500);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        /* ── MAIN ── */
+        main {
+            position: fixed; inset: 78px 0 0 0;
+            overflow: auto;
+            padding: 2.5rem 3rem 4rem;
+            scroll-behavior: smooth;
+        }
+
+        .canvas {
+            display: inline-flex;
+            align-items: stretch;
+            min-height: calc(100vh - 78px - 6rem);
+            min-width: 100%;
+            gap: 0;
+            padding-bottom: 2rem;
+        }
+
+        /* ── RAÍZ ── */
+        .root {
+            background: var(--root-grad);
+            color: #fff;
+            border-radius: 28px;
+            padding: 2rem 1.6rem;
+            min-width: 220px; max-width: 220px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.15);
+            align-self: center;
+            position: relative;
+            z-index: 3;
+            opacity: 0; animation: pop 0.7s 0.1s cubic-bezier(.2,.9,.4,1.2) forwards;
+        }
+        .root::after {
+            content: '';
+            position: absolute; inset: -2px;
+            border-radius: 30px;
+            background: var(--root-grad);
+            filter: blur(20px); opacity: 0.55; z-index: -1;
+        }
+        .root .chip {
+            font-size: 0.65rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            background: rgba(255,255,255,0.15);
+            padding: 0.3rem 0.7rem; border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+        .root h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+        .root p {
+            font-size: 0.74rem;
+            opacity: 0.82;
+            margin-top: 0.7rem;
+            line-height: 1.5;
+        }
+
+        /* ── CONECTORES ── */
+        .root-line {
+            width: 38px; flex-shrink: 0;
+            display: flex; align-items: center;
+            position: relative;
+        }
+        .root-line::before {
+            content: ''; position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9bee8 30%, #c9bee8 70%, transparent);
+        }
+
+        .brace {
+            width: 22px; flex-shrink: 0;
+            position: relative;
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+        }
+        .brace::before {
+            content: ''; position: absolute;
+            left: 50%; top: 8%; bottom: 8%;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, #c9bee8 12%, #c9bee8 88%, transparent);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .brace-tick {
+            height: 2px; background: #c9bee8;
+            position: absolute; left: 0; right: 0;
+            border-radius: 2px;
+        }
+
+        /* ── CATEGORÍAS ── */
+        .categories {
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .cat-row {
+            display: flex; align-items: center;
+            flex: 1;
+            gap: 0;
+            padding: 0.4rem 0;
+            opacity: 0;
+            animation: slideIn 0.6s cubic-bezier(.2,.9,.4,1.1) forwards;
+        }
+        .cat-row:nth-child(1) { animation-delay: 0.25s; }
+        .cat-row:nth-child(2) { animation-delay: 0.4s; }
+        .cat-row:nth-child(3) { animation-delay: 0.55s; }
+        .cat-row:nth-child(4) { animation-delay: 0.7s; }
+
+        .cat-label {
+            border-radius: 18px;
+            padding: 1rem 1.1rem;
+            min-width: 200px; max-width: 200px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(.2,.9,.4,1.1);
+            position: relative;
+            color: #fff;
+            box-shadow: var(--shadow-md);
+            display: flex; align-items: center; gap: 0.65rem;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .cat-label::after {
+            content: '→';
+            position: absolute; right: 0.9rem; top: 50%;
+            transform: translateY(-50%) translateX(6px);
+            opacity: 0; transition: all 0.25s; font-size: 1.1rem;
+        }
+        .cat-label:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 18px 40px -12px rgba(45,27,105,0.3);
+        }
+        .cat-label:hover::after {
+            opacity: 1; transform: translateY(-50%) translateX(0);
+        }
+        .cat-label .cat-icon {
+            font-size: 1.4rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+        }
+        .cat-label .cat-text { flex: 1; min-width: 0; padding-right: 1rem; }
+
+        .c-blue { background: var(--c-blue-grad); }
+        .c-teal { background: var(--c-teal-grad); }
+        .c-rose { background: var(--c-rose-grad); }
+        .c-amber { background: var(--c-amber-grad); }
+
+        /* Sub-conector */
+        .sub-brace {
+            width: 28px; flex-shrink: 0;
+            position: relative; align-self: stretch;
+        }
+        .sub-brace::before {
+            content: ''; position: absolute;
+            left: 50%; transform: translateX(-50%);
+            top: 18%; bottom: 18%;
+            width: 2px;
+            border-radius: 2px;
+        }
+        .sub-brace::after {
+            content: ''; position: absolute;
+            left: 0; top: 50%; transform: translateY(-50%);
+            width: 50%; height: 2px;
+            border-radius: 2px;
+        }
+        .sb-blue::before, .sb-blue::after { background: #5b8def; }
+        .sb-teal::before, .sb-teal::after { background: #14b8a6; }
+        .sb-rose::before, .sb-rose::after { background: #f43f7e; }
+        .sb-amber::before, .sb-amber::after { background: #f59e0b; }
+
+        /* ── NODOS ── */
+        .nodes-col {
+            display: flex; flex-direction: column;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0;
+        }
+
+        .node {
+            border-radius: 12px;
+            padding: 0.6rem 1rem 0.6rem 0.8rem;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s cubic-bezier(.2,.9,.4,1.1);
+            display: flex; align-items: center;
+            gap: 0.55rem;
+            white-space: nowrap;
+            border: 1.5px solid transparent;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+        .node::before {
+            content: ''; width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: transform 0.22s;
+        }
+        .node:hover {
+            transform: translateX(6px) scale(1.03);
+            box-shadow: var(--shadow-md);
+            background: #fff;
+        }
+        .node:hover::before { transform: scale(1.4); }
+
+        .n-blue { color: var(--c-blue-700); border-color: rgba(91,141,239,0.3); }
+        .n-blue::before { background: var(--c-blue-500); box-shadow: 0 0 0 3px rgba(91,141,239,0.18); }
+        .n-blue:hover { border-color: var(--c-blue-500); }
+
+        .n-teal { color: var(--c-teal-700); border-color: rgba(20,184,166,0.3); }
+        .n-teal::before { background: var(--c-teal-500); box-shadow: 0 0 0 3px rgba(20,184,166,0.18); }
+        .n-teal:hover { border-color: var(--c-teal-500); }
+
+        .n-rose { color: var(--c-rose-700); border-color: rgba(244,63,126,0.3); }
+        .n-rose::before { background: var(--c-rose-500); box-shadow: 0 0 0 3px rgba(244,63,126,0.18); }
+        .n-rose:hover { border-color: var(--c-rose-500); }
+
+        .n-amber { color: var(--c-amber-700); border-color: rgba(245,158,11,0.3); }
+        .n-amber::before { background: var(--c-amber-500); box-shadow: 0 0 0 3px rgba(245,158,11,0.18); }
+        .n-amber:hover { border-color: var(--c-amber-500); }
+
+        /* ── PANEL LATERAL ── */
+        .side-panel {
+            position: fixed;
+            top: 0; right: 0;
+            width: 520px; max-width: 100vw;
+            height: 100vh;
+            background: rgba(255, 253, 250, 0.96);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            box-shadow: -20px 0 60px -10px rgba(45,27,105,0.25);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.45s cubic-bezier(.2,.9,.3,1.05);
+            overflow-y: auto;
+            border-left: 1px solid rgba(232,225,245,0.6);
+        }
+        .side-panel.active { transform: translateX(0); }
+
+        .panel-hero {
+            padding: 2rem 1.75rem 1.5rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .panel-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 0%, rgba(255,255,255,0.25), transparent 60%);
+            pointer-events: none;
+        }
+        .panel-hero.h-blue { background: var(--c-blue-grad); }
+        .panel-hero.h-teal { background: var(--c-teal-grad); }
+        .panel-hero.h-rose { background: var(--c-rose-grad); }
+        .panel-hero.h-amber { background: var(--c-amber-grad); }
+        .panel-hero.h-root { background: var(--root-grad); }
+
+        .panel-top {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 1.2rem;
+            position: relative; z-index: 1;
+        }
+        .panel-tag {
+            font-size: 0.65rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            background: rgba(255,255,255,0.2);
+            padding: 0.35rem 0.75rem; border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+        .close-panel {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.25);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem; color: #fff;
+            transition: all 0.25s;
+            display: grid; place-items: center;
+            backdrop-filter: blur(6px);
+        }
+        .close-panel:hover {
+            background: rgba(255,255,255,0.35);
+            transform: rotate(90deg);
+        }
+        .panel-hero h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 1.7rem;
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+            position: relative; z-index: 1;
+        }
+
+        .panel-content {
+            padding: 1.5rem 1.75rem 2.5rem;
+            display: flex; flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 1.1rem 1.2rem;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+        .info-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .info-card h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .info-card h4 .ic-dot {
+            width: 26px; height: 26px;
+            border-radius: 8px;
+            display: grid; place-items: center;
+            font-size: 0.85rem;
+        }
+        .info-card p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--ink-soft);
+        }
+        .info-card.example p { font-style: italic; color: var(--ink); }
+
+        /* Color por tipo */
+        .ic-def h4 { color: var(--c-blue-700); }
+        .ic-def .ic-dot { background: var(--c-blue-100); }
+        .ic-imp h4 { color: var(--c-rose-700); }
+        .ic-imp .ic-dot { background: var(--c-rose-100); }
+        .ic-ex h4 { color: var(--c-amber-700); }
+        .ic-ex .ic-dot { background: var(--c-amber-100); }
+        .ic-rev h4 { color: var(--c-teal-700); }
+        .ic-rev .ic-dot { background: var(--c-teal-100); }
+
+        .clinical-img {
+            width: 100%;
+            border-radius: 14px;
+            margin: 0.4rem 0 0.2rem;
+            box-shadow: var(--shadow-md);
+        }
+        .img-caption {
+            font-size: 0.74rem;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 0.4rem;
+            font-style: italic;
+        }
+
+        .apa-footer {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-align: right;
+            margin-top: 0.5rem;
+            font-style: italic;
+            padding-top: 0.8rem;
+            border-top: 1px dashed var(--line);
+        }
+
+        .overlay {
+            position: fixed; inset: 0;
+            background: rgba(26, 20, 48, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .overlay.active { opacity: 1; pointer-events: auto; }
+
+        /* Hint scroll horizontal */
+        .scroll-hint {
+            position: fixed;
+            bottom: 1.2rem; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(26,20,48,0.85);
+            color: #fff;
+            font-size: 0.72rem; font-weight: 500;
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            display: flex; align-items: center; gap: 0.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            animation: fadeInOut 4s 1s ease forwards;
+            pointer-events: none;
+            z-index: 50;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+            15%, 75% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes pop {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Scrollbar */
+        main::-webkit-scrollbar, .side-panel::-webkit-scrollbar { width: 10px; height: 10px; }
+        main::-webkit-scrollbar-track, .side-panel::-webkit-scrollbar-track { background: transparent; }
+        main::-webkit-scrollbar-thumb, .side-panel::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.2);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        main::-webkit-scrollbar-thumb:hover, .side-panel::-webkit-scrollbar-thumb:hover {
+            background: rgba(124, 58, 237, 0.4);
+            background-clip: padding-box;
+            border: 2px solid transparent;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 0 1rem; height: 68px; }
+            .brand h1 { font-size: 1rem; }
+            .brand .sub { font-size: 0.7rem; }
+            .ref-badge { padding: 0.4rem 0.7rem; font-size: 0.7rem; }
+            main { inset: 68px 0 0 0; padding: 1.25rem; }
+            .root { min-width: 180px; max-width: 180px; padding: 1.5rem 1.2rem; }
+            .root h2 { font-size: 1.05rem; }
+            .cat-label { min-width: 170px; max-width: 170px; font-size: 0.8rem; padding: 0.85rem 0.9rem; }
+            .side-panel { width: 100%; }
+            .panel-hero h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+</div>
+
+<header>
+    <div class="brand">
+        <div class="brand-mark">Ψ</div>
+        <div>
+            <h1>Comunicación en Entrevista Psicológica</h1>
+            <div class="sub">Unidad 2 · Técnicas de entrevista psicológica</div>
+        </div>
+    </div>
+    <div class="ref-badge">Bados y García (2014)</div>
+</header>
+
+<main id="main">
+    <div class="canvas">
+        <div class="root" id="root">
+            <div class="chip">Tema central</div>
+            <h2>Comunicación en Entrevista Psicológica</h2>
+            <p>Proceso dinámico · verbal · no verbal · paralingüístico</p>
+        </div>
+
+        <div class="root-line"></div>
+
+        <div class="brace" id="mainBrace">
+            <div class="brace-tick"></div>
+            <div class="brace-tick"></div>
+            <div class="brace-tick"></div>
+            <div class="brace-tick"></div>
+        </div>
+
+        <div class="categories" id="cats"></div>
+    </div>
+</main>
+
+<div class="scroll-hint">↔ Desplaza para ver todo el sinóptico · clic en cualquier nodo</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="side-panel" id="sidePanel" aria-hidden="true">
+    <div class="panel-hero" id="panelHero">
+        <div class="panel-top">
+            <span class="panel-tag" id="panelTag">Concepto</span>
+            <button class="close-panel" id="closePanelBtn" aria-label="Cerrar panel">✕</button>
+        </div>
+        <h2 id="panelTitle">Título</h2>
+    </div>
+    <div class="panel-content" id="panelContent"></div>
+</aside>
+
+<script>
+    // ── DATA (idéntica al original) ──
+    const cats = [
+        {
+            id: 'basicos', label: 'Elementos Básicos', icon: '🏠', color: 'blue',
+            nodes: [
+                { id: 'emisor', label: '🗣️ Emisor' },
+                { id: 'receptor', label: '👂 Receptor' },
+                { id: 'mensaje', label: '✉️ Mensaje' },
+                { id: 'canal', label: '📡 Canal' },
+                { id: 'codigo', label: '🔣 Código' },
+            ]
+        },
+        {
+            id: 'nov', label: 'Comportamiento No Verbal', icon: '👁️', color: 'teal',
+            nodes: [
+                { id: 'apariencia', label: '👔 Apariencia' },
+                { id: 'mirada', label: '👀 Mirada' },
+                { id: 'expresion_facial', label: '😠 Expresión Facial' },
+                { id: 'gestos', label: '✋ Gestos' },
+                { id: 'postura', label: '🧘 Postura' },
+                { id: 'orientacion', label: '🔄 Orientación' },
+                { id: 'proximidad', label: '📏 Proximidad' },
+                { id: 'contacto_fisico', label: '🤝 Contacto Físico' },
+            ]
+        },
+        {
+            id: 'para', label: 'Comp. Paralingüísticos', icon: '🎤', color: 'rose',
+            nodes: [
+                { id: 'volumen', label: '🔊 Volumen' },
+                { id: 'entonacion', label: '🎵 Entonación' },
+                { id: 'fluidez', label: '💬 Fluidez' },
+                { id: 'silencios', label: '⏸️ Silencios' },
+                { id: 'velocidad', label: '⏩ Velocidad' },
+                { id: 'pronunciacion', label: '🗣️ Pronunciación' },
+                { id: 'tiempo_habla', label: '⏱️ Tiempo de habla' },
+            ]
+        },
+        {
+            id: 'verb', label: 'Competencias Verbales', icon: '📝', color: 'amber',
+            nodes: [
+                { id: 'clarificacion', label: '❓ Clarificación' },
+                { id: 'parafrasis', label: '🔄 Paráfrasis' },
+                { id: 'reflejo', label: '🪞 Reflejo' },
+                { id: 'sintesis', label: '📋 Síntesis' },
+                { id: 'preguntas', label: '❔ Preguntas' },
+                { id: 'confrontacion', label: '⚡ Confrontación' },
+                { id: 'interpretacion', label: '🔍 Interpretación' },
+                { id: 'informacion', label: '📘 Información' },
+            ]
+        }
+    ];
+
+    const db = {
+        basicos: { title: '🏠 Elementos Básicos', definition: 'Componentes estructurales del proceso comunicativo en la entrevista psicológica.', importance: 'Sin estos elementos no hay comunicación posible.', example: 'La paciente (emisor) narra su conflicto (mensaje) a través de la voz (canal) usando lenguaje coloquial (código) y la psicóloga (receptor) escucha y decodifica.', reveal: 'Permiten mapear dónde ocurren las rupturas comunicativas.', apa: 'Bados y García (2014)', image: 'https://images.unsplash.com/photo-1758273240360-76b908e7582a?q=80&w=1931&auto=format&fit=crop' },
+        emisor: { title: '🗣️ Emisor', definition: 'Quien codifica y envía el mensaje en la interacción.', importance: 'Identificar cambios en la forma de emitir revela el estado interno.', example: 'La paciente intenta narrar el conflicto pero fragmenta el discurso al hablar de su amiga.', reveal: 'El nivel de organización cognitiva y emocional.', apa: 'Bados y García (2014)' },
+        receptor: { title: '👂 Receptor', definition: 'Quien recibe y decodifica el mensaje en la interacción.', importance: 'Requiere escucha activa y atención al contenido latente.', example: 'La psicóloga recibe no solo las palabras sino la emoción subyacente en el tono y postura.', reveal: 'La calidad de la escucha determina la profundidad de la alianza terapéutica.', apa: 'Bados y García (2014)' },
+        mensaje: { title: '✉️ Mensaje', definition: 'Información estructurada transmitida entre los interlocutores.', importance: 'Diferenciar el contenido explícito del implícito es clave clínicamente.', example: "Explícito: 'Mi amiga no me habla'. Implícito: 'Me siento abandonada y no entiendo por qué'.", reveal: 'Núcleos de conflicto y necesidades no expresadas directamente.', apa: 'Bados y García (2014)' },
+        canal: { title: '📡 Canal', definition: 'Medio físico por el cual transita el mensaje (auditivo, visual).', importance: 'Los canales visual y auditivo operan simultáneamente y pueden contradecirse.', example: 'El canal visual transmite lágrimas; el auditivo, un tono controlado que contrasta.', reveal: 'La incongruencia entre canales indica disonancia emocional.', apa: 'Bados y García (2014)' },
+        codigo: { title: '🔣 Código', definition: 'Sistema de signos compartidos entre emisor y receptor.', importance: 'El terapeuta debe adaptarse al código del paciente para no generar distancia.', example: "La paciente usa jerga juvenil; el psicólogo valida: '¿Cuándo la viste de mala?'", reveal: 'El código empleado refleja nivel sociocultural y estilo de afrontamiento.', apa: 'Bados y García (2014)' },
+        nov: { title: '👁️ Comportamiento No Verbal', definition: 'Conjunto de señales comunicativas que no utilizan palabras.', importance: 'Transmiten hasta el 65% de la información emocional en la interacción.', example: 'La paciente dice estar bien mientras cruza brazos y desvía la mirada.', reveal: 'Cuando contradice lo verbal, revela el estado emocional real.', apa: 'Bados y García (2014)' },
+        apariencia: { title: '👔 Apariencia', definition: 'Vestimenta, higiene y arreglo personal.', importance: 'Marcador del funcionamiento adaptativo general.', example: 'La paciente llega con apariencia conservada en la primera sesión.', reveal: 'Cambios bruscos en la apariencia pueden señalar descompensación.', apa: 'Bados y García (2014)' },
+        mirada: { title: '👀 Mirada', definition: 'Dirección y duración del contacto visual.', importance: 'Regula la cercanía emocional y comunica confianza o evitación.', example: 'Desvía la mirada al suelo justo al nombrar a su amiga.', reveal: 'La evasión ocular puede indicar vergüenza, tristeza o evitación defensiva.', apa: 'Bados y García (2014)' },
+        expresion_facial: {
+            title: '😠 Expresión Facial',
+            definition: 'Movimientos musculares que reflejan emociones básicas universales.',
+            importance: 'La incongruencia entre expresión y discurso verbal es el marcador más fiable.',
+            example: "Paciente: 'No me importa lo de mi amiga' (con ceño fruncido). Terapeuta: 'Veo que tu cara cambia… ¿qué sientes?'",
+            reveal: 'Evidencia directa de la disonancia emocional y ruptura del mecanismo de defensa.',
+            apa: 'Bados y García (2014)',
+            images: [
+                { url: 'https://images.unsplash.com/photo-1758273240631-59d44c8f5b66?q=80&w=1931&auto=format&fit=crop', caption: 'Expresión de ira (tensión contenida)' },
+                { url: 'https://images.unsplash.com/photo-1758273240403-052b3c99f636?q=80&w=1931&auto=format&fit=crop', caption: 'Expresión de sorpresa (al ser confrontada)' }
+            ]
+        },
+        gestos: { title: '✋ Gestos', definition: 'Movimientos de manos y brazos que acompañan el discurso.', importance: 'Los gestos adaptadores aumentan con la ansiedad.', example: 'Se frota las manos repetidamente al narrar el conflicto con su amiga.', reveal: 'Activación autonómica y dificultad para regular la emoción.', apa: 'Bados y García (2014)' },
+        postura: { title: '🧘 Postura', definition: 'Posición y tensión general del cuerpo.', importance: 'Refleja la actitud relacional hacia el terapeuta y el tema.', example: 'Cruza los brazos y se inclina hacia atrás al hablar del conflicto.', reveal: 'Postura de cierre como defensa ante el contenido amenazante.', apa: 'Bados y García (2014)' },
+        orientacion: { title: '🔄 Orientación', definition: 'Ángulo del eje corporal respecto al interlocutor.', importance: 'Un giro del cuerpo indica deseo de cierre o escape.', example: 'Gira los hombros levemente hacia la puerta al abordar el tema.', reveal: 'Sobreestimulación emocional y necesidad de huida.', apa: 'Bados y García (2014)' },
+        proximidad: { title: '📏 Proximidad', definition: 'Distancia interpersonal mantenida durante la entrevista.', importance: 'Negociador implícito de intimidad y seguridad.', example: 'Se retrae hacia el fondo del sillón cuando el tema se vuelve vulnerable.', reveal: 'Tolerancia a la intimidad y a la exposición emocional.', apa: 'Bados y García (2014)' },
+        contacto_fisico: { title: '🤝 Contacto Físico', definition: 'Cualquier forma de contacto táctil durante la sesión.', importance: 'Cambios en el apretón de manos pueden indicar activación residual.', example: 'Al despedirse, el saludo es más débil y la palma está húmeda.', reveal: 'Nivel de activación autonómica al cierre de la sesión.', apa: 'Bados y García (2014)' },
+        para: { title: '🎤 Comportamientos Paralingüísticos', definition: 'Aspectos vocales que acompañan el habla sin ser el contenido mismo.', importance: 'Revelan el estado emocional con alta fiabilidad y dificultad para ser controlados voluntariamente.', example: 'La paciente baja el volumen, aumenta pausas y pierde fluidez al hablar del conflicto.', reveal: 'Los cambios paralingüísticos son los más difíciles de falsificar.', apa: 'Bados y García (2014)' },
+        volumen: { title: '🔊 Volumen', definition: 'Intensidad sonora de la voz.', importance: 'Las variaciones señalan cambios en la carga emocional.', example: 'Baja la voz casi al murmullo al describir lo que sintió.', reveal: 'La disminución suele acompañar material vulnerable o vergonzoso.', apa: 'Bados y García (2014)' },
+        entonacion: { title: '🎵 Entonación', definition: 'Patrón tonal y melódico del habla.', importance: 'El quiebre en la entonación señala emoción genuina emergente.', example: 'La voz se entrecorta y sube al final de la frase.', reveal: 'La emoción viva en el presente de la sesión.', apa: 'Bados y García (2014)' },
+        fluidez: { title: '💬 Fluidez', definition: 'Continuidad natural del habla sin interrupciones.', importance: 'La disfluencia aumenta con la carga emocional y cognitiva.', example: "Presenta bloqueos: 'y entonces ella… este… no sé, simplemente…'", reveal: 'Sobrecarga cognitiva o procesamiento emocional activo.', apa: 'Bados y García (2014)' },
+        silencios: { title: '⏸️ Silencios', definition: 'Ausencia intencional o no de habla durante la sesión.', importance: 'El silencio es una intervención terapéutica poderosa.', example: 'Calla 12 segundos y luego dice: "Es que no pensé que me dolería tanto".', reveal: 'Capacidad de insight y procesamiento emocional profundo.', apa: 'Bados y García (2014)' },
+        velocidad: { title: '⏩ Velocidad', definition: 'Tasa de emisión de palabras por unidad de tiempo.', importance: 'La aceleración indica urgencia o evitación.', example: 'Habla muy rápido al narrar el clímax del conflicto y luego para abruptamente.', reveal: 'Deseo de sacar el material doloroso o de evitar que el terapeuta intervenga.', apa: 'Bados y García (2014)' },
+        pronunciacion: { title: '🗣️ Pronunciación', definition: 'Claridad articulatoria de los sonidos del habla.', importance: 'El deterioro articulatorio puede señalar activación intensa.', example: "Articulación borrosa en 'ya no me importa nada de eso'.", reveal: 'Costo somático de la contención emocional.', apa: 'Bados y García (2014)' },
+        tiempo_habla: { title: '⏱️ Tiempo de Habla', definition: 'Proporción del tiempo que habla cada interlocutor.', importance: 'Permite monitorear el equilibrio o dominio en la sesión.', example: 'La paciente ocupa el 80% del tiempo en la sesión de crisis.', reveal: 'Dinámica relacional y nivel de desborde emocional.', apa: 'Bados y García (2014)' },
+        verb: { title: '📝 Competencias Verbales', definition: 'Técnicas que el terapeuta usa activamente para guiar la entrevista.', importance: 'Son las herramientas principales de intervención clínica verbal.', example: 'La psicóloga combina paráfrasis, reflejo y confrontación a lo largo de la sesión.', reveal: 'La selección de cada técnica revela el modelo teórico y la intuición clínica.', apa: 'Bados y García (2014)' },
+        clarificacion: { title: '❓ Clarificación', definition: 'Solicitar que el paciente precise un mensaje ambiguo o incompleto.', importance: 'Previene proyecciones del terapeuta y asegura comprensión exacta.', example: "Psicóloga: '¿A qué te refieres exactamente cuando dices que ella «te hizo lo mismo»?'", reveal: 'Ayuda a detectar distorsiones cognitivas y emociones implícitas.', apa: 'Bados y García (2014, p.14)' },
+        parafrasis: { title: '🔄 Paráfrasis', definition: 'Reformular el contenido del paciente con palabras propias.', importance: 'Comunica escucha activa y organiza cognitivamente la información.', example: "Terapeuta: 'Entonces sientes que ella se alejó justo cuando más la necesitabas'.", reveal: 'Permite validar el contenido sin interpretar prematuramente.', apa: 'Bados y García (2014, p.15)' },
+        reflejo: { title: '🪞 Reflejo', definition: 'Devolver la emoción implícita o explícita del paciente.', importance: 'Valida la experiencia afectiva y facilita la conciencia emocional.', example: "Terapeuta: 'Parece que eso genera mucha tristeza todavía'.", reveal: 'Favorece el insight emocional y la expresión auténtica.', apa: 'Bados y García (2014, p.17)' },
+        sintesis: { title: '📋 Síntesis', definition: 'Resumen integrador de los temas relevantes tratados.', importance: 'Estructura el proceso terapéutico y refuerza la comprensión mutua.', example: "Terapeuta: 'Hoy vimos que el conflicto con tu amiga toca algo más antiguo en ti'.", reveal: 'Ayuda a integrar experiencias dispersas en un patrón coherente.', apa: 'Bados y García (2014, p.19)' },
+        preguntas: { title: '❔ Preguntas', definition: 'Abiertas o cerradas según el objetivo clínico del momento.', importance: 'Dirigen la atención y el nivel de profundidad de la exploración.', example: "Terapeuta: '¿Qué sentiste exactamente cuando dejó de responderte?'", reveal: 'Las respuestas muestran defensas, apertura emocional y esquemas de pensamiento.', apa: 'Bados y García (2014, p.21)' },
+        confrontacion: { title: '⚡ Confrontación', definition: 'Señalar de forma terapéutica las discrepancias observables en el paciente.', importance: 'Hace visible una contradicción de la que el paciente no es consciente.', example: "Terapeuta: 'Me dices que no te importa, pero noto que tu cara cambia cada vez que la nombras'.", reveal: 'Hace visibles los mecanismos defensivos y promueve el insight.', apa: 'Bados y García (2014, p.23)', image: 'https://images.unsplash.com/photo-1758273240631-59d44c8f5b66?q=80&w=1931&auto=format&fit=crop' },
+        interpretacion: { title: '🔍 Interpretación', definition: 'Proponer una relación funcional entre emociones, pensamientos y experiencias.', importance: 'Intervención de mayor profundidad; se ofrece como hipótesis, no como verdad.', example: "Terapeuta: '¿Será que esta reacción conecta con miedos previos de abandono?'", reveal: 'Conecta el conflicto actual con esquemas internos más profundos.', apa: 'Bados y García (2014, p.26)' },
+        informacion: { title: '📘 Información / Psicoeducación', definition: 'Proporcionar al paciente datos o marcos conceptuales relevantes para su situación.', importance: 'Devuelve agencia al paciente al normalizar sus experiencias.', example: "Terapeuta: 'Esa activación que sentiste es una respuesta ansiosa normal ante la pérdida'.", reveal: 'El nivel de integración del paciente ante la psicoeducación muestra su estado cognitivo.', apa: 'Bados y García (2014)' }
+    };
+
+    // ── Mapa color → estilos ──
+    const colorMap = { blue: 'c-blue', teal: 'c-teal', rose: 'c-rose', amber: 'c-amber' };
+    const nodeMap = { blue: 'n-blue', teal: 'n-teal', rose: 'n-rose', amber: 'n-amber' };
+    const sbMap = { blue: 'sb-blue', teal: 'sb-teal', rose: 'sb-rose', amber: 'sb-amber' };
+    const heroMap = { blue: 'h-blue', teal: 'h-teal', rose: 'h-rose', amber: 'h-amber' };
+    const idColor = {}; // resolver color por id
+    cats.forEach(c => {
+        idColor[c.id] = c.color;
+        c.nodes.forEach(n => idColor[n.id] = c.color);
+    });
+
+    // ── BUILD ──
+    const catsEl = document.getElementById('cats');
+    cats.forEach(cat => {
+        const row = document.createElement('div');
+        row.className = 'cat-row';
+
+        const lbl = document.createElement('div');
+        lbl.className = `cat-label ${colorMap[cat.color]}`;
+        lbl.innerHTML = `<span class="cat-icon">${cat.icon}</span><span class="cat-text">${cat.label}</span>`;
+        if (db[cat.id]) lbl.onclick = () => openPanel(cat.id);
+
+        const sb = document.createElement('div');
+        sb.className = `sub-brace ${sbMap[cat.color]}`;
+
+        const nc = document.createElement('div');
+        nc.className = 'nodes-col';
+        cat.nodes.forEach(n => {
+            const nd = document.createElement('div');
+            nd.className = `node ${nodeMap[cat.color]}`;
+            nd.textContent = n.label;
+            if (db[n.id]) nd.onclick = () => openPanel(n.id);
+            else nd.style.opacity = '.45';
+            nc.appendChild(nd);
+        });
+
+        row.append(lbl, sb, nc);
+        catsEl.appendChild(row);
+    });
+
+    // Alinear ticks de la llave principal con cada fila
+    function alignTicks() {
+        const rows = catsEl.querySelectorAll('.cat-row');
+        const brace = document.getElementById('mainBrace');
+        const ticks = brace.querySelectorAll('.brace-tick');
+        const bRect = brace.getBoundingClientRect();
+        rows.forEach((row, i) => {
+            if (!ticks[i]) return;
+            const r = row.getBoundingClientRect();
+            ticks[i].style.top = (r.top - bRect.top + r.height / 2 - 1) + 'px';
+        });
+    }
+    window.addEventListener('load', alignTicks);
+    window.addEventListener('resize', alignTicks);
+
+    // ── PANEL ──
+    const panel = document.getElementById('sidePanel');
+    const overlay = document.getElementById('overlay');
+    const panelHero = document.getElementById('panelHero');
+
+    function openPanel(id) {
+        const d = db[id];
+        if (!d) return;
+
+        // Reset hero color
+        panelHero.classList.remove('h-blue','h-teal','h-rose','h-amber','h-root');
+        const c = idColor[id];
+        panelHero.classList.add(c ? heroMap[c] : 'h-root');
+
+        document.getElementById('panelTitle').textContent = d.title;
+        const isCategory = cats.some(cat => cat.id === id);
+        document.getElementById('panelTag').textContent = isCategory ? 'Categoría' : 'Concepto';
+
+        let imgs = '';
+        if (d.image) {
+            imgs = `<img src="${d.image}" class="clinical-img" alt="" loading="lazy">`;
+        }
+        if (d.images) {
+            imgs = d.images.map(i => `
+                <div>
+                    <img src="${i.url}" class="clinical-img" alt="${i.caption}" loading="lazy">
+                    <p class="img-caption">${i.caption}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('panelContent').innerHTML = `
+            <div class="info-card ic-def">
+                <h4><span class="ic-dot">📌</span>Definición operacional</h4>
+                <p>${d.definition}</p>
+            </div>
+            <div class="info-card ic-imp">
+                <h4><span class="ic-dot">⚕️</span>Importancia clínica</h4>
+                <p>${d.importance}</p>
+            </div>
+            <div class="info-card ic-ex example">
+                <h4><span class="ic-dot">🎬</span>Ejemplo aplicado</h4>
+                <p>${d.example}</p>
+            </div>
+            ${imgs ? `<div class="info-card ic-rev"><h4><span class="ic-dot">🖼️</span>Registro observacional</h4>${imgs}</div>` : ''}
+            <div class="info-card ic-rev">
+                <h4><span class="ic-dot">👁️</span>Qué revela terapéuticamente</h4>
+                <p>${d.reveal || d.importance}</p>
+            </div>
+            <div class="apa-footer">Referencia: ${d.apa}</div>
+        `;
+
+        panel.classList.add('active');
+        overlay.classList.add('active');
+        panel.setAttribute('aria-hidden','false');
+        panel.scrollTop = 0;
+    }
+
+    function closePanel() {
+        panel.classList.remove('active');
+        overlay.classList.remove('active');
+        panel.setAttribute('aria-hidden','true');
+    }
+
+    document.getElementById('closePanelBtn').addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+    // Click en raíz abre overview
+    document.getElementById('root').addEventListener('click', () => {
+        panelHero.classList.remove('h-blue','h-teal','h-rose','h-amber');
+        panelHero.classList.add('h-root');
+        document.getElementById('panelTitle').textContent = 'Comunicación en Entrevista Psicológica';
+        document.getElementById('panelTag').textContent = 'Tema central';
+        document.getElementById('panelContent').innerHTML = `
+            <div class="info-card ic-def">
+                <h4><span class="ic-dot">📌</span>Definición</h4>
+                <p>Proceso dinámico de intercambio de información entre paciente y terapeuta, que combina canales verbales, no verbales y paralingüísticos durante la entrevista psicológica.</p>
+            </div>
+            <div class="info-card ic-imp">
+                <h4><span class="ic-dot">🧭</span>Cómo navegar</h4>
+                <p>Haz clic en cualquier <strong>categoría</strong> de color o en un <strong>nodo</strong> específico para ver definición, importancia clínica, ejemplo y qué revela terapéuticamente.</p>
+            </div>
+            <div class="apa-footer">Basado en Bados y García (2014)</div>
+        `;
+        panel.classList.add('active');
+        overlay.classList.add('active');
+    });
+</script>
+</body>
+</html>
